@@ -1,0 +1,18 @@
+{"model_seed": 1000, "alg": "mc_logistic", "n_train": 10000, "test_acc": 0.9185, "sandwiched_mass": 1.0, "sandwiched": [0, 1, 2, 3], "seconds": 12.14}
+{"model_seed": 1000, "alg": "crammer_singer", "n_train": 10000, "test_acc": 0.9078, "sandwiched_mass": 1.0, "sandwiched": [0, 1, 2, 3], "seconds": 3.79}
+{"model_seed": 1000, "alg": "ova_logistic_lin", "n_train": 10000, "test_acc": 0.8654, "sandwiched_mass": 1.0, "sandwiched": [0, 1, 2, 3], "seconds": 0.91}
+{"model_seed": 1000, "alg": "ova_hinge_lin", "n_train": 10000, "test_acc": 0.8453, "sandwiched_mass": 1.0, "sandwiched": [0, 1, 2, 3], "seconds": 0.99}
+{"model_seed": 1000, "alg": "ova_logistic_spwlin", "n_train": 10000, "test_acc": 0.9064, "sandwiched_mass": 1.0, "sandwiched": [0, 1, 2, 3], "seconds": 6.58}
+{"model_seed": 1000, "alg": "ova_hinge_spwlin", "n_train": 10000, "test_acc": 0.9122, "sandwiched_mass": 1.0, "sandwiched": [0, 1, 2, 3], "seconds": 7.29}
+{"model_seed": 1001, "alg": "mc_logistic", "n_train": 10000, "test_acc": 0.9345, "sandwiched_mass": 0.9934, "sandwiched": [0, 1, 2], "seconds": 7.22}
+{"model_seed": 1001, "alg": "crammer_singer", "n_train": 10000, "test_acc": 0.9121, "sandwiched_mass": 0.9934, "sandwiched": [0, 1, 2], "seconds": 3.14}
+{"model_seed": 1001, "alg": "ova_logistic_lin", "n_train": 10000, "test_acc": 0.9079, "sandwiched_mass": 0.9934, "sandwiched": [0, 1, 2], "seconds": 1.22}
+{"model_seed": 1001, "alg": "ova_hinge_lin", "n_train": 10000, "test_acc": 0.9079, "sandwiched_mass": 0.9934, "sandwiched": [0, 1, 2], "seconds": 1.42}
+{"model_seed": 1001, "alg": "ova_logistic_spwlin", "n_train": 10000, "test_acc": 0.935, "sandwiched_mass": 0.9934, "sandwiched": [0, 1, 2], "seconds": 3.58}
+{"model_seed": 1001, "alg": "ova_hinge_spwlin", "n_train": 10000, "test_acc": 0.9079, "sandwiched_mass": 0.9934, "sandwiched": [0, 1, 2], "seconds": 3.81}
+{"model_seed": 1002, "alg": "mc_logistic", "n_train": 10000, "test_acc": 0.9855, "sandwiched_mass": 1.0, "sandwiched": [0, 1, 2], "seconds": 5.7}
+{"model_seed": 1002, "alg": "crammer_singer", "n_train": 10000, "test_acc": 0.9891, "sandwiched_mass": 1.0, "sandwiched": [0, 1, 2], "seconds": 2.55}
+{"model_seed": 1002, "alg": "ova_logistic_lin", "n_train": 10000, "test_acc": 0.9786, "sandwiched_mass": 1.0, "sandwiched": [0, 1, 2], "seconds": 0.89}
+{"model_seed": 1002, "alg": "ova_hinge_lin", "n_train": 10000, "test_acc": 0.9884, "sandwiched_mass": 1.0, "sandwiched": [0, 1, 2], "seconds": 0.92}
+{"model_seed": 1002, "alg": "ova_logistic_spwlin", "n_train": 10000, "test_acc": 0.9874, "sandwiched_mass": 1.0, "sandwiched": [0, 1, 2], "seconds": 2.82}
+{"model_seed": 1002, "alg": "ova_hinge_spwlin", "n_train": 10000, "test_acc": 0.9891, "sandwiched_mass": 1.0, "sandwiched": [0, 1, 2], "seconds": 3.3}

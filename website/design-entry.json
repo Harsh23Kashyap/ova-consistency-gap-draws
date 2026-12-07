@@ -1,0 +1,9 @@
+{
+ "slug": "study-114",
+ "institution": "University of Pennsylvania",
+ "area": "learning theory: surrogate losses and scoring function classes for multiclass classification",
+ "accent": "#70bedb",
+ "type_pairing": "Gill Sans headings and labels / Charter text / Menlo seeds and figures (system stacks)",
+ "archetype": "seminar blackboard split: question, the paper's Figure 1 result and our finding beside one saved true model's two chalk ticks on an accuracy rule, then the paper half beside our half under setting-named headings, then a model bench with model list, evidence sheet, compare picker and export, one 41-model paired-gap strip against the 0.01 floor, then closed disclosures",
+ "signature": "chalk tick pair: each true model drawn as two chalk ticks on one accuracy rule, the linear-score arm in grey chalk and the piecewise linear arm in blue chalk, joined by the gap stroke"
+}

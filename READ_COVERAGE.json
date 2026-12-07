@@ -1,0 +1,31 @@
+{
+  "paper": {
+    "title_note": "slopscan-ignore: ai-vocab (verbatim paper title)",
+    "title": "Bayes Consistency vs. H-Consistency: The Interplay between Surrogate Loss Functions and the Scoring Function Class",
+    "version": "NeurIPS 2020 camera-ready, author-hosted PDF",
+    "url": "https://shivaniagarwal.net/wp-content/uploads/2024/09/neurips20-bayes-vs-h-consistency.pdf",
+    "pdf_sha256": "854cdd98e90490253e60b8d11ff6bd01b9acc9ccd8697cc4ca40c21a105dbc9b"
+  },
+  "depth": "express",
+  "sections_read": ["Abstract", "1 Introduction and Background", "Table 1", "3 H_lin-consistency via shared piecewise linear scoring functions (Lemma 1, Theorem 2, Remarks 1 to 3, Theorem 3, Corollary 4)", "4 Implementation over F_spwlin", "5 Experiments (5.1, 5.2, footnotes 7 and 8)", "6 Conclusion", "Appendix E"],
+  "pages_total": 13,
+  "pages_read": 9,
+  "pages_skimmed": 4,
+  "pages_read_list": [1, 2, 3, 4, 6, 7, 8, 9, 13],
+  "pages_skimmed_list": [5, 10, 11, 12],
+  "figures_total": 3,
+  "figures_inspected": ["Figure 1 (page 3, as image)", "Figure 2 (page 7, caption text only)", "Figure 3 (page 8, as image)", "Table 2 (page 8, as image)", "Table 3 (page 13, text)"],
+  "code": {"repo": "", "commit": "", "license": "", "files_read": []},
+  "excluded": [
+    {"path": "Section 2 formal definitions beyond Definitions 1 and 2", "reason": "skimmed; standard definitions not needed to reimplement the Section 5.1 experiment"},
+    {"path": "Appendices A to D (proofs)", "reason": "skimmed; the reproduction tests the empirical claim, not the proof"},
+    {"path": "References (page 10)", "reason": "skimmed"}
+  ],
+  "open_questions": [
+    "Batch size for AdamW is not stated.",
+    "The exact sample sizes in the sweep are not listed; Figure 3 left shows points from about 50 to 30,000.",
+    "Number of test repetitions per sample size is not stated; footnote 7 says results are for a single random initialization.",
+    "Initialization scheme of the weights is not stated.",
+    "Random seed for drawing the true weight vectors is not given, so the exact true model of Figure 1 cannot be regenerated; only its stated construction can."
+  ]
+}

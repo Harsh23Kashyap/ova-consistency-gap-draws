@@ -1,0 +1,20 @@
+{"pairs": [
+ {"name": "dark: chalk text on board", "fg": "#ece9e0", "bg": "#26302c", "kind": "text"},
+ {"name": "dark: chalk text on raised board", "fg": "#ece9e0", "bg": "#2f3a35", "kind": "text"},
+ {"name": "dark: secondary text on board", "fg": "#c3c8bf", "bg": "#26302c", "kind": "text"},
+ {"name": "dark: muted text on raised board", "fg": "#a9b3ab", "bg": "#2f3a35", "kind": "text"},
+ {"name": "dark: chalk blue text and treatment mark on board", "fg": "#70bedb", "bg": "#26302c", "kind": "text"},
+ {"name": "dark: chalk blue on raised board", "fg": "#70bedb", "bg": "#2f3a35", "kind": "text"},
+ {"name": "dark: board text on chalk blue selection", "fg": "#1c2421", "bg": "#70bedb", "kind": "text"},
+ {"name": "dark: control mark on board", "fg": "#c3c8bf", "bg": "#26302c", "kind": "ui"},
+ {"name": "dark: axis and control border on board", "fg": "#8c978f", "bg": "#26302c", "kind": "ui"},
+ {"name": "light: ink text on paper", "fg": "#1f2723", "bg": "#f6f5f0", "kind": "text"},
+ {"name": "light: ink text on raised paper", "fg": "#1f2723", "bg": "#ebeae3", "kind": "text"},
+ {"name": "light: secondary text on paper", "fg": "#46524b", "bg": "#f6f5f0", "kind": "text"},
+ {"name": "light: muted text on raised paper", "fg": "#4f5a53", "bg": "#ebeae3", "kind": "text"},
+ {"name": "light: blue ink text and treatment mark on paper", "fg": "#1d6280", "bg": "#f6f5f0", "kind": "text"},
+ {"name": "light: blue ink on raised paper", "fg": "#1d6280", "bg": "#ebeae3", "kind": "text"},
+ {"name": "light: ink text on chalk blue selection", "fg": "#1f2723", "bg": "#70bedb", "kind": "text"},
+ {"name": "light: control mark on paper", "fg": "#5b665f", "bg": "#f6f5f0", "kind": "ui"},
+ {"name": "light: axis and control border on paper", "fg": "#7a857e", "bg": "#f6f5f0", "kind": "ui"}
+]}

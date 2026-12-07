@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="dark light">
+  <title>One-vs-all logistic over two scoring classes: a repeat of Zhang and Agarwal</title>
+  <meta name="description" content="A local repeat of the Section 5.1 synthetic experiment in Zhang and Agarwal, NeurIPS 2020, measured over 41 random true models.">
+  <script type="module" crossorigin src="/ova-consistency-gap-draws/assets/main-DBIr_HBj.js"></script>
+  <link rel="stylesheet" crossorigin href="/ova-consistency-gap-draws/assets/main-j4WVwwpN.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <main id="main">
+    <p id="status" role="status" aria-live="polite" aria-busy="true">Loading saved results</p>
+    <div id="error" class="error" hidden>
+      <p>The saved results could not be loaded, so the model bench and the chart are not shown. The file may be missing or damaged. Try again.</p>
+      <button id="retry" type="button">Retry</button>
+    </div>
+    <div id="app" hidden>
+      <header class="hero">
+        <div class="hero-text">
+          <p class="kicker">Learning theory, multiclass surrogate losses</p>
+          <h1>Does one-vs-all logistic need a different scoring class to learn a linear multiclass model?</h1>
+          <p class="lede" data-claim="C4">Zhang and Agarwal (NeurIPS 2020) prove that it does. On one random true model with 4 classes in 2 dimensions, their Figure 1 shows one-vs-all logistic over linear scores at 0.886 test accuracy and the same loss over their piecewise linear class at 0.986.</p>
+          <dl class="pair-list finding">
+            <dt>Our finding, 41 true models</dt>
+            <dd data-claim="C1">The piecewise linear class wins by a mean gap of 0.0118 (95 percent interval 0.0076 to 0.0167). Positive on 38 of 41 models.</dd>
+            <dt>Control result</dt>
+            <dd data-claim="C5">Linear scores reach a mean of 0.9793 against 0.9910 for the piecewise linear class, over the same 41 models.</dd>
+            <dt>Verdict</dt>
+            <dd data-claim="C2">Inconclusive: our sealed target was a lower bound above 0.01, and the lower bound is 0.0076.</dd>
+          </dl>
+        </div>
+        <figure class="saved" aria-labelledby="saved-cap">
+          <figcaption id="saved-cap">Saved example: one true model from our 41</figcaption>
+          <div id="saved-example"></div>
+          <button id="open-saved" type="button">Open this model in the bench</button>
+        </figure>
+      </header>
+
+      <section class="halves stack-grid" aria-label="The paper and our study">
+        <article class="half">
+          <h2>The paper: one true model, d = 2 and n = 4</h2>
+          <p><strong>What it set out to do.</strong> A one-vs-all surrogate loss can be calibrated and still fail when the scores must be linear: minimizing it over linear scores need not find the best linear classifier, even when the labels come from a linear model. The paper traces the failure to the scoring class and fixes it there, keeping the same loss.</p>
+          <p><strong>Method in plain terms.</strong> Keep the linear scores, then score each class by its smallest margin over every other class. The loss is minimized over these piecewise linear scores, yet the predicted class is still the argmax of the linear scores (their Corollary 4), so the learned classifier stays linear.</p>
+          <p data-claim="C4"><strong>Reported result.</strong> On the Figure 1 model, trained on 10,000 points: 0.886 for linear scores against 0.986 for the piecewise linear class, a gap of about 0.10.</p>
+        </article>
+        <article class="half">
+          <h2>Our study: 41 random true models, d = 2 and n = 4</h2>
+          <p><strong>What we reproduced.</strong> No code was released, so both arms are our own NumPy and PyTorch reimplementation from the text of Section 5.1.</p>
+          <p data-claim="C8"><strong>How close we came.</strong> On 3 development models the gap of at least 0.02 held on 1 of 3 (0.0601, 0.0037, 0.0037). Our stated tolerance needed 2 of 3, so the baseline is outside tolerance on gap size. The paper does not state batch size or initialization; we chose them ourselves.</p>
+          <p data-claim="C1"><strong>Extension.</strong> We drew 41 true models from the paper's construction instead of one. Mean gap 0.0118, 95 percent bootstrap interval 0.0076 to 0.0167.</p>
+          <p data-claim="C3">The gap is above 0.01 on 18 of 41 models. Median 0.0045, largest 0.0771, so no draw reached the Figure 1 gap.</p>
+          <p data-claim="C6">On 41 of 41 models the trained piecewise linear arm predicted the same class as its own linear layer on every test point, as Corollary 4 says.</p>
+        </article>
+      </section>
+
+      <section id="bench" class="bench" aria-labelledby="bench-h">
+        <h2 id="bench-h">Model bench: 41 true models, d = 2 and n = 4</h2>
+        <p class="note">Pick a true model, read its evidence, compare it with a second model and export the pair as a JSON record that the bundled checker can verify.</p>
+        <div class="bench-grid">
+          <div class="model-list">
+            <h3 id="list-h">True models by seed</h3>
+            <div id="model-list" class="scroll-region list-box" role="region" aria-labelledby="list-h" tabindex="0"></div>
+          </div>
+          <div class="sheet">
+            <div id="evidence" aria-live="polite"></div>
+            <div class="compare">
+              <label for="compare">Compare with</label>
+              <select id="compare"></select>
+            </div>
+            <div id="compare-out" aria-live="polite"></div>
+            <button id="export" type="button">Export this pair as JSON</button>
+            <p class="note" id="export-note">The file carries the package version, the data hash and the claim ids. Check it with <code>python3 website/tools/check_export.py &lt;file&gt;</code>.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="chart-block" aria-labelledby="chart-h">
+        <h2 id="chart-h">Paired gap per true model, 41 models, d = 2 and n = 4</h2>
+        <p class="note" data-claim="C1">Each dot is one model's gap, sorted. The dashed line is the 0.01 floor; the band is the 95 percent interval of the mean, 0.0076 to 0.0167. The ringed dot is the model open in the bench.</p>
+        <div id="chart" class="scroll-region" role="region" aria-label="Paired gap chart" tabindex="0"></div>
+      </section>
+
+      <section class="details" aria-label="More detail">
+        <details>
+          <summary>Application: what the model bench does</summary>
+          <p>The bench reads the saved, validated per-model results. It shows each model's two test accuracies, the gap, the piecewise linear arm at init seeds 0, 1 and 2, the Corollary 4 agreement and the control arm's error count. The export writes one JSON record for the selected pair; <code>website/tools/check_export.py</code> checks it against the bundled data and its hash.</p>
+        </details>
+        <details>
+          <summary>Extension: 41 true models instead of one</summary>
+          <p data-claim="C1">The question was whether the Figure 1 gap is typical of the paper's own construction. Over 41 models the mean gap is 0.0118, 95 percent interval 0.0076 to 0.0167.</p>
+          <p data-claim="C7">Over init seeds 0, 1 and 2 on the first 10 models, the piecewise linear arm's accuracy spread had median 0.00025 and max 0.0007, much smaller than the gap.</p>
+        </details>
+        <details>
+          <summary>Reproduction: the paper's setting and ours</summary>
+          <p data-claim="C8">On 3 development models the gap of at least 0.02 held on 1 of 3 (0.0601, 0.0037, 0.0037), outside the tolerance of 2 of 3. We did not tune further to force the gap.</p>
+        </details>
+        <details>
+          <summary>Methods and limits</summary>
+          <p data-claim="C11">One setting only: d = 2 and n = 4, with 10,000 training and 10,000 test points. The Figure 3 sample-size sweep and the d = 100 setting are unrun.</p>
+          <p>The paper's theorems are proved, not estimated, and this study does not test them. It measures only how large the gap is on a typical draw.</p>
+        </details>
+        <details>
+          <summary>Evidence</summary>
+          <p data-claim="C9">An independent validator recomputed every reported number: 26 of 26 checks passed and 6 of 6 planted corruptions were rejected.</p>
+          <p data-claim="C10">A clean rerun of 3 of 41 models matched exactly on 12 of 12 compared fields. The other 38 models have not been rerun.</p>
+          <p>Claim ids on this page refer to <code>claims.json</code> in the package.</p>
+        </details>
+        <details>
+          <summary>Sources and licenses</summary>
+          <!-- slopscan-ignore: ai-vocab (verbatim paper title) -->
+          <p>Zhang, M. and Agarwal, S. Bayes consistency vs. H-consistency: the interplay between surrogate loss functions and the scoring function class. NeurIPS 2020. <a href="https://proceedings.neurips.cc/paper_files/paper/2020/hash/c4c28b367e14df88993ad475dedf6b77-Abstract.html">Proceedings page</a>. The paper is cited, not copied.</p>
+          <p>Tools: NumPy and PyTorch (BSD 3-Clause). Design review notes adapted from Unslop by Damir Sokolovsky, CC BY 4.0.</p>
+        </details>
+      </section>
+    </div>
+  </main>
+  <footer>
+    <p>Built by Harsh Kashyap.</p>
+    <p>An independent study of Bayes consistency vs. H-consistency (Zhang and Agarwal, NeurIPS 2020); not affiliated with or endorsed by its authors.</p>
+  </footer>
+<p style="padding:1rem;text-align:center;font:inherit"><a href="https://github.com/Harsh23Kashyap/ova-consistency-gap-draws">Source and supplied research evidence</a></p></body>
+</html>

@@ -1,0 +1,4 @@
+$ python3 website/tools/check_export.py "qa/exports/study-114-models-2000-vs-2001.json"
+exit 0
+export check PASS
+

@@ -1,0 +1,16 @@
+{
+  "base": "/",
+  "readySelector": "#app[data-ready]",
+  "retrySelector": "#retry",
+  "errorSelector": "#error",
+  "storageKeys": ["study-114-bench"],
+  "colorSchemes": ["dark", "light"],
+  "steps": [
+    {"name": "select seed 2005", "actions": [{"click": "button.model[data-seed='2005']"}], "expect": [{"text": ["#evidence-h", "Model seed 2005"]}, {"count": ["button.model[aria-pressed='true']", 1]}]},
+    {"name": "compare with seed 2010", "actions": [{"select": ["#compare", "2010"]}], "expect": [{"text": ["#compare-text", "Seed 2010: gap"]}]},
+    {"name": "open saved example", "actions": [{"click": "#open-saved"}], "expect": [{"text": ["#evidence-h", "Model seed 2000"]}]},
+    {"name": "open methods and limits", "actions": [{"click": "details:nth-of-type(4) summary"}], "expect": [{"visible": "details:nth-of-type(4) p"}]}
+  ],
+  "export": {"trigger": "#export", "checker": "python3 website/tools/check_export.py {file}"},
+  "minTabStops": 8
+}

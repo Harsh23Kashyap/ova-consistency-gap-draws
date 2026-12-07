@@ -1,0 +1,78 @@
+{
+ "label": "clean rerun",
+ "environment": "same locked environment (environment/.venv from uv.lock, no rebuild); python -B, PYTHONDONTWRITEBYTECODE=1, XDG_CACHE_HOME and TORCH_HOME set to an empty directory",
+ "commands": [
+  "cd toolkit && env PYTHONDONTWRITEBYTECODE=1 XDG_CACHE_HOME=/tmp/s114-cache TORCH_HOME=/tmp/s114-cache/torch python3 -m prt heavy -- environment/.venv/bin/python -B rerun/rerun_subset.py clean-1 2000 2001 2040",
+  "environment/.venv/bin/python -B rerun/compare_rerun.py clean-1"
+ ],
+ "scope": "3 of 41 evaluation models rerun (seeds [2000, 2001, 2040]); both arms, the init sweep control (seeds 2000 and 2001 are in the 10-model sweep, 2040 is not), the Corollary 4 check and the mechanism fields; the other models were not rerun inside the time box",
+ "models_rerun": [
+  2000,
+  2001,
+  2040
+ ],
+ "models_not_rerun": [
+  2002,
+  2003,
+  2004,
+  2005,
+  2006,
+  2007,
+  2008,
+  2009,
+  2010,
+  2011,
+  2012,
+  2013,
+  2014,
+  2015,
+  2016,
+  2017,
+  2018,
+  2019,
+  2020,
+  2021,
+  2022,
+  2023,
+  2024,
+  2025,
+  2026,
+  2027,
+  2028,
+  2029,
+  2030,
+  2031,
+  2032,
+  2033,
+  2034,
+  2035,
+  2036,
+  2037,
+  2038,
+  2039
+ ],
+ "compared": [
+  "acc_lin",
+  "acc_spwlin",
+  "acc_spwlin_by_init.0",
+  "acc_spwlin_by_init.1",
+  "acc_spwlin_by_init.2",
+  "corollary4_agreement",
+  "gap",
+  "mechanism.error_share_sandwiched",
+  "mechanism.n_errors",
+  "mechanism.sandwiched",
+  "mechanism.sandwiched_mass",
+  "model_seed"
+ ],
+ "excluded_fields": [
+  "seconds"
+ ],
+ "tolerances": {
+  "per_model_fields": "exact (same machine, fixed seeds, PROTOCOL.md Rerun tolerance)"
+ },
+ "first_run_sha256": "32e177f17d1eda1f03ce2a208479e65740b6f59d2b5008f8e15cb878fc67ab7f",
+ "rerun_sha256": "060d0032db4dc39b21f2e287b50da5b578f3ff992946b97c6ffb70770b8ee268",
+ "matched": true,
+ "differences": []
+}

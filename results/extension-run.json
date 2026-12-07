@@ -1,0 +1,26 @@
+{
+ "ran": true,
+ "command": "cd ../../toolkit && python3 -m prt heavy -- ./environment/.venv/bin/python -c <run_with_receipt wrapper> -> ./environment/.venv/bin/python ./scripts/run_extension.py eval-1",
+ "started": "2026-12-01T20:19:57Z",
+ "finished": "2026-12-01T21:05:37Z",
+ "exit_code": 0,
+ "outputs": [
+  "results/extension/eval-1/progress.jsonl",
+  "results/extension/eval-1/results.json",
+  "results/receipts/extension-eval-1.json.gz",
+  "results/extension-eval-1.log"
+ ],
+ "receipts": 1,
+ "receipt_seconds": 2739.896,
+ "primary": {
+  "k_models": 41,
+  "mean_gap": 0.011756,
+  "ci95_bootstrap": [
+   0.007551,
+   0.01673
+  ],
+  "target": "lower bound above 0.01",
+  "target_met": false,
+  "verdict": "inconclusive"
+ }
+}

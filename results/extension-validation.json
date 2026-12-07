@@ -1,0 +1,220 @@
+{
+ "validator": "validate/validate_extension.py",
+ "inputs": {
+  "results/extension/eval-1/results.json": "b02589ee7465738bbfa2e28abce81bf64b3faa900ad0781a78eba0e2169dc0a2",
+  "results/extension/eval-1/progress.jsonl": "32e177f17d1eda1f03ce2a208479e65740b6f59d2b5008f8e15cb878fc67ab7f",
+  "results/extension-run.json": "b6732ce67788f156e296bbdfcdba6d17bae040840207d2a1a5e929875058b43d",
+  "results/freeze.json": "43083e0787b798575f8be3e9139db7cbff0d4f010f88c055367079fe0c546a73",
+  "results/receipts/extension-eval-1.json.gz": "3f73b3633cf6f403152763b6267e173e0d02c570323ef3c7ccd5e2dbceda279e"
+ },
+ "passed": true,
+ "checks": [
+  {
+   "name": "results rows identical to progress.jsonl rows, same order",
+   "ok": true,
+   "detail": "41 vs 41 rows"
+  },
+  {
+   "name": "cohort is model seeds 2000 to 2040 in order, no duplicates",
+   "ok": true,
+   "detail": "41 seeds"
+  },
+  {
+   "name": "no development seed in the cohort",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "init sweep on the first 10 models only (seeds 0, 1, 2)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "acc_spwlin equals init seed 0 accuracy on every model",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "gap equals acc_spwlin minus acc_lin on every model",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "every accuracy is a multiple of 1/10000 in [0, 1]",
+   "ok": true,
+   "detail": "102 accuracies"
+  },
+  {
+   "name": "control-arm error count equals (1 - acc_lin) x 10000 on every model",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "sandwiched mass is 0 exactly when no class is sandwiched",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "error share in [0, 1] or null",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "summary k_models recomputed",
+   "ok": true,
+   "detail": "41 vs 41"
+  },
+  {
+   "name": "summary models_gap_positive recomputed",
+   "ok": true,
+   "detail": "38 vs 38"
+  },
+  {
+   "name": "summary corollary4_agreement_min recomputed",
+   "ok": true,
+   "detail": "1.0 vs 1.0"
+  },
+  {
+   "name": "summary mean_gap recomputed",
+   "ok": true,
+   "detail": "0.011756097560975605 vs 0.011756097560975605"
+  },
+  {
+   "name": "summary sd_gap recomputed",
+   "ok": true,
+   "detail": "0.01530802157008684 vs 0.01530802157008684"
+  },
+  {
+   "name": "summary init_spread_spwlin_median recomputed",
+   "ok": true,
+   "detail": "0.000250000000000028 vs 0.000250000000000028"
+  },
+  {
+   "name": "summary init_spread_spwlin_max recomputed",
+   "ok": true,
+   "detail": "0.0007000000000000339 vs 0.0007000000000000339"
+  },
+  {
+   "name": "summary mechanism_error_share_sandwiched_mean recomputed",
+   "ok": true,
+   "detail": "0.5762195121951219 vs 0.5762195121951219"
+  },
+  {
+   "name": "summary mechanism_sandwiched_mass_mean recomputed",
+   "ok": true,
+   "detail": "0.5650219512195123 vs 0.5650219512195123"
+  },
+  {
+   "name": "bootstrap interval recomputed exactly (rng.choice, seed 12345, 10,000 resamples)",
+   "ok": true,
+   "detail": "[0.007550975609756089, 0.016729634146341453] vs [0.007550975609756089, 0.016729634146341453]"
+  },
+  {
+   "name": "bootstrap interval within 0.002 under explicit index resampling (same seed, same draw stream)",
+   "ok": true,
+   "detail": "[0.007550975609756089, 0.016729634146341453]"
+  },
+  {
+   "name": "verdict follows the protocol outcome rules",
+   "ok": true,
+   "detail": "inconclusive vs inconclusive"
+  },
+  {
+   "name": "no failed training (NaN or accuracy below 0.5)",
+   "ok": true,
+   "detail": "0 failures"
+  },
+  {
+   "name": "extension-run.json primary matches the recomputation to 6 decimals",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "sealed files unchanged since the freeze",
+   "ok": true,
+   "detail": "8 of 8 match"
+  },
+  {
+   "name": "receipt present",
+   "ok": true,
+   "detail": ""
+  }
+ ],
+ "corruption_tests": [
+  {
+   "name": "reorder two models",
+   "rejected": true,
+   "caught_by": [
+    "cohort is model seeds 2000 to 2040 in order, no duplicates",
+    "bootstrap interval recomputed exactly (rng.choice, seed 12345, 10,000 resamples)",
+    "extension-run.json primary matches the recomputation to 6 decimals"
+   ]
+  },
+  {
+   "name": "score change on one model",
+   "rejected": true,
+   "caught_by": [
+    "gap equals acc_spwlin minus acc_lin on every model",
+    "control-arm error count equals (1 - acc_lin) x 10000 on every model",
+    "summary mean_gap recomputed"
+   ]
+  },
+  {
+   "name": "membership change: seed 2040 replaced by development seed 1000",
+   "rejected": true,
+   "caught_by": [
+    "cohort is model seeds 2000 to 2040 in order, no duplicates",
+    "no development seed in the cohort"
+   ]
+  },
+  {
+   "name": "membership change: one model dropped",
+   "rejected": true,
+   "caught_by": [
+    "cohort is model seeds 2000 to 2040 in order, no duplicates",
+    "init sweep on the first 10 models only (seeds 0, 1, 2)",
+    "summary k_models recomputed"
+   ]
+  },
+  {
+   "name": "label flip: verdict set to supported",
+   "rejected": true,
+   "caught_by": [
+    "verdict follows the protocol outcome rules"
+   ]
+  },
+  {
+   "name": "label flip: one gap sign flipped",
+   "rejected": true,
+   "caught_by": [
+    "gap equals acc_spwlin minus acc_lin on every model"
+   ]
+  }
+ ],
+ "recomputed": {
+  "primary_endpoint": 0.011756097560975605,
+  "k_models": 41,
+  "mean_gap": 0.011756097560975605,
+  "sd_gap": 0.01530802157008684,
+  "ci95_bootstrap": [
+   0.007550975609756089,
+   0.016729634146341453
+  ],
+  "ci95_bootstrap_index_resampling": [
+   0.007550975609756089,
+   0.016729634146341453
+  ],
+  "verdict": "inconclusive",
+  "models_gap_positive": 38,
+  "models_gap_above_0.01": 18,
+  "median_gap": 0.0045000000000000595,
+  "max_gap": 0.07709999999999995,
+  "init_spread_spwlin_median": 0.000250000000000028,
+  "init_spread_spwlin_max": 0.0007000000000000339,
+  "corollary4_agreement_min": 1.0,
+  "models_corollary4_one": 41,
+  "mechanism_error_share_sandwiched_mean": 0.5762195121951219,
+  "mechanism_sandwiched_mass_mean": 0.5650219512195123,
+  "failed_models": 0
+ }
+}

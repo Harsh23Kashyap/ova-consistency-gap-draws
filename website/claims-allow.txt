@@ -1,0 +1,5 @@
+# Structural numbers: publication year, paper section, model seed ids
+2020
+5.1
+# License version in the Unslop credit (CC BY 4.0)
+4.0
