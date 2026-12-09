@@ -43,8 +43,8 @@
       <section class="halves stack-grid" aria-label="The paper and our study">
         <article class="half">
           <h2>The paper: one true model, d = 2 and n = 4</h2>
-          <p><strong>What it set out to do.</strong> A one-vs-all surrogate loss can be calibrated and still fail when the scores must be linear: minimizing it over linear scores need not find the best linear classifier, even when the labels come from a linear model. The paper traces the failure to the scoring class and fixes it there, keeping the same loss.</p>
-          <p><strong>Method in plain terms.</strong> Keep the linear scores, then score each class by its smallest margin over every other class. The loss is minimized over these piecewise linear scores, yet the predicted class is still the argmax of the linear scores (their Corollary 4), so the learned classifier stays linear.</p>
+          <p><strong>Research question.</strong> A one-vs-all surrogate loss can be calibrated and still fail when the scores must be linear: minimizing it over linear scores need not find the best linear classifier, even when the labels come from a linear model. The paper traces the failure to the scoring class and fixes it there, keeping the same loss.</p>
+          <p><strong>Method.</strong> Keep the linear scores, then score each class by its smallest margin over every other class. The loss is minimized over these piecewise linear scores, yet the predicted class is still the argmax of the linear scores (their Corollary 4), so the learned classifier stays linear.</p>
           <p data-claim="C4"><strong>Reported result.</strong> On the Figure 1 model, trained on 10,000 points: 0.886 for linear scores against 0.986 for the piecewise linear class, a gap of about 0.10.</p>
         </article>
         <article class="half">
