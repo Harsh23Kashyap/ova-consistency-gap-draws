@@ -2,6 +2,9 @@
 
 This project reimplements one synthetic experiment from Mingyuan Zhang and Shivani Agarwal, "Bayes consistency vs. H-consistency", NeurIPS 2020 (Section 5.1, d = 2 inputs, n = 4 classes), and then measures it over many random true models instead of one. No code was released with the paper, so both arms are our own NumPy and PyTorch CPU code written from the paper's text.
 
+- [Live study and interactive explorer](https://harsh23kashyap.github.io/ova-consistency-gap-draws/)
+- [GitHub repository](https://github.com/Harsh23Kashyap/ova-consistency-gap-draws)
+
 ## Question
 
 Figure 1 of the paper shows one-vs-all logistic at 0.886 test accuracy over linear scores and 0.986 over a piecewise linear class, on one true model: a gap of about 0.10. How large is that gap over 41 independently drawn true models of the same construction?
@@ -53,4 +56,4 @@ The primary result is `actual local execution` under a `locally frozen` protocol
 
 Our code is MIT (LICENSE). Third-party tools and the design checklist are credited in THIRD_PARTY_NOTICES.md; data and paper use in DATA_AND_LICENSES.md.
 
-Prepared by Harsh Kashyap with AI assistance. Not affiliated with or endorsed by the paper's authors or the University of Pennsylvania.
+Harsh Kashyap conducted this independent study. It has no affiliation with or endorsement from the paper’s authors or the University of Pennsylvania.

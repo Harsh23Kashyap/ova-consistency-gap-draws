@@ -3,7 +3,6 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex">
   <meta name="color-scheme" content="dark light">
   <title>One-vs-all logistic over two scoring classes: a repeat of Zhang and Agarwal</title>
   <meta name="description" content="A local repeat of the Section 5.1 synthetic experiment in Zhang and Agarwal, NeurIPS 2020, measured over 41 random true models.">
@@ -13,15 +12,15 @@
   <main id="main">
     <p id="status" role="status" aria-live="polite" aria-busy="true">Loading saved results</p>
     <div id="error" class="error" hidden>
-      <p>The saved results could not be loaded, so the model bench and the chart are not shown. The file may be missing or damaged. Try again.</p>
+      <p>The saved results could not load. Check your connection and try again.</p>
       <button id="retry" type="button">Retry</button>
     </div>
     <div id="app" hidden>
       <header class="hero">
         <div class="hero-text">
           <p class="kicker">Learning theory, multiclass surrogate losses</p>
-          <h1>Does one-vs-all logistic need a different scoring class to learn a linear multiclass model?</h1>
-          <p class="lede" data-claim="C4">Zhang and Agarwal (NeurIPS 2020) prove that it does. On one random true model with 4 classes in 2 dimensions, their Figure 1 shows one-vs-all logistic over linear scores at 0.886 test accuracy and the same loss over their piecewise linear class at 0.986.</p>
+          <h1>How much do piecewise linear scores improve one-vs-all accuracy?</h1>
+          <p class="lede" data-claim="C4">Zhang and Agarwal (NeurIPS 2020) study how the choice of scoring functions affects one-vs-all logistic classification. On one random true model with 4 classes in 2 dimensions, their Figure 1 shows one-vs-all logistic over linear scores at 0.886 test accuracy and the same loss over their piecewise linear class at 0.986.</p>
           <dl class="pair-list finding">
             <dt>Our finding, 41 true models</dt>
             <dd data-claim="C1">The piecewise linear class wins by a mean gap of 0.0118 (95 percent interval 0.0076 to 0.0167). Positive on 38 of 41 models.</dd>
