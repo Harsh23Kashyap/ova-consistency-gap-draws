@@ -91,3 +91,5 @@ code { hyphens: none; }
 
 .gap-chart.compact-ova { min-width: 0; max-width: 31rem; }
 .gap-chart.compact-ova .axis-label { font-size: 14px; }
+
+.tick-pair .axis-label { font-size: 18px; }

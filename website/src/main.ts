@@ -42,7 +42,7 @@ function svg(tag: string, attrs: Record<string, string | number>): SVGElement {
 
 // The chalk tick pair: one accuracy rule from 0.90 to 1.00 with the two arms as ticks and the gap as a stroke.
 function tickPair(m: Model, label: string): SVGElement {
-  const w = 320, h = 76, x0 = 16, x1 = w - 16;
+  const w = 320, h = 76, x0 = 28, x1 = w - 28;
   const x = (a: number) => x0 + ((a - 0.9) / 0.1) * (x1 - x0);
   const root = svg("svg", { viewBox: `0 0 ${w} ${h}`, class: "tick-pair", role: "img", "aria-label": label });
   root.append(svg("line", { x1: x0, x2: x1, y1: 44, y2: 44, class: "rule" }));
