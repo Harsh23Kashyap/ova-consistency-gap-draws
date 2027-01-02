@@ -74,13 +74,17 @@ function facts(m: Model): HTMLDListElement {
   return dl;
 }
 
+const compactGapChart = matchMedia("(max-width: 760px)");
+
 function chart(models: Model[], s: Summary, selected: number): SVGElement {
   const sorted = [...models].sort((a, b) => a.gap - b.gap || a.model_seed - b.model_seed);
-  const w = 720, h = 260, l = 56, r = 16, t = 16, b = 40;
+  const compact = compactGapChart.matches;
+  const w = compact ? 263 : 720;
+  const h = 260, l = compact ? 49 : 56, r = 16, t = 16, b = 40;
   const ymin = -0.01, ymax = 0.08;
   const x = (i: number) => l + (i + 0.5) * ((w - l - r) / sorted.length);
   const y = (v: number) => t + ((ymax - v) / (ymax - ymin)) * (h - t - b);
-  const root = svg("svg", { viewBox: `0 0 ${w} ${h}`, class: "gap-chart", role: "img",
+  const root = svg("svg", { viewBox: `0 0 ${w} ${h}`, class: compact ? "gap-chart compact-ova" : "gap-chart", role: "img",
     "aria-label": `Sorted paired gaps for ${sorted.length} models with the floor and the interval of the mean` });
   root.append(svg("rect", { x: l, width: w - l - r, y: y(s.ci95_bootstrap[1]), height: y(s.ci95_bootstrap[0]) - y(s.ci95_bootstrap[1]), class: "ci-band" }));
   for (const v of [0, 0.02, 0.04, 0.06, 0.08]) {
@@ -92,17 +96,17 @@ function chart(models: Model[], s: Summary, selected: number): SVGElement {
   root.append(svg("line", { x1: l, x2: w - r, y1: y(0.01), y2: y(0.01), class: "floor" }));
   const fl = svg("text", { x: w - r, y: y(0.01) - 6, "text-anchor": "end", class: "axis-label" });
   fl.textContent = "floor 0.01";
-  root.append(fl);
+  if (!compact) root.append(fl);
   const xl = svg("text", { x: l + (w - l - r) / 2, y: h - 8, "text-anchor": "middle", class: "axis-label" });
   xl.textContent = "true models, sorted by gap";
   root.append(xl);
   sorted.forEach((m, i) => {
-    const dot = svg("circle", { cx: x(i), cy: y(m.gap), r: 4, class: "dot" });
+    const dot = svg("circle", { cx: x(i), cy: y(m.gap), r: compact ? 2.6 : 4, class: "dot" });
     const title = svg("title", {});
     title.textContent = `seed ${m.model_seed}: gap ${signed(m.gap)}`;
     dot.append(title);
     root.append(dot);
-    if (m.model_seed === selected) root.append(svg("circle", { cx: x(i), cy: y(m.gap), r: 9, class: "ring" }));
+    if (m.model_seed === selected) root.append(svg("circle", { cx: x(i), cy: y(m.gap), r: compact ? 6 : 9, class: "ring" }));
   });
   return root;
 }
@@ -154,6 +158,7 @@ function render(data: StudyData): void {
       `Seed ${c.model_seed}: gap ${signed(c.gap)} (linear ${f4(c.acc_lin)}, piecewise linear ${f4(c.acc_spwlin)}). ` +
       `Seed ${m.model_seed} minus seed ${c.model_seed}: ${signed(diff)}.`));
     chartBox.replaceChildren(chart(models, summary, seed));
+    compactGapChart.onchange = () => chartBox.replaceChildren(chart(models, summary, seed));
     writePrefs(PREFS_KEY, { seed, compare });
   }
 

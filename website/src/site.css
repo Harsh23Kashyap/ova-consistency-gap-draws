@@ -88,3 +88,6 @@ footer p { margin: 0 0 4px; }
 
 code { hyphens: none; }
 #status { font-family: var(--sans); font-size: 0.875rem; margin: 0 0 8px; }
+
+.gap-chart.compact-ova { min-width: 0; max-width: 31rem; }
+.gap-chart.compact-ova .axis-label { font-size: 14px; }
